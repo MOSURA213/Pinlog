@@ -14,7 +14,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 45
     env:
-      HAS_KEY: ${{ secrets.ASC_PRIVATE_KEY != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.APPLE_TEAM_ID != '' }}
+      HAS_KEY: ${{ (secrets.ASC_PRIVATE_KEY != '' || secrets.ASC_KEY_P8 != '') && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && (secrets.APPLE_TEAM_ID != '' || secrets.TEAM_ID != '') }}
       WANT_UPLOAD: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[testflight]') }}
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +40,8 @@ jobs:
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY || secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID || secrets.TEAM_ID }}
         run: |
           set -o pipefail
           ASC_KEY_ID=$(printf '%s' "$ASC_KEY_ID" | tr -cd 'A-Za-z0-9')
