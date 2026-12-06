@@ -32,21 +32,17 @@ Everything stays on your phone in one file. There is no account and no server.
 2. Upload everything in this folder, **including the `.github` folder**. It holds the build instructions, and some computers hide folders that start with a dot.
 
 ### 3. Add your keys as repo secrets
-In the repo, open **Settings**, then **Secrets and variables**, then **Actions**, then **New repository secret**. Add these four. They are the same values you used for FieldBook.
+In the repo, open **Settings**, then **Secrets and variables**, then **Actions**, then **New repository secret**. Add the same four values FieldBook uses, with the same names:
 
 | Secret | What goes in it |
 |---|---|
-| `ASC_KEY_ID` | The App Store Connect API key's ID |
-| `ASC_ISSUER_ID` | The Issuer ID, shown at the top of the API Keys page |
-| `ASC_KEY_P8` | The whole text of the `.p8` key file, including the BEGIN and END lines |
-| `TEAM_ID` | Your 10-character Apple Team ID |
-
-The key needs the **Admin** or **App Manager** role.
+| `ASC_KEY_ID` | App Store Connect API key ID |
+| `ASC_ISSUER_ID` | Issuer ID |
+| `ASC_PRIVATE_KEY` | The full text of the `.p8` key file |
+| `APPLE_TEAM_ID` | Team ID (`75UY8KLQTA`) |
 
 ### 4. Build
-Open **Actions**, choose **Build and send to TestFlight**, then tap **Run workflow**. The build takes about 10–20 minutes. Apple then processes it for a few more minutes, and it shows up in the TestFlight app.
-
-Every later change you push to `main` builds and uploads a new version automatically.
+Every push compiles the app as a check. To send a build to TestFlight, open **Actions**, choose **iOS build and TestFlight**, then tap **Run workflow**. You can also put `[testflight]` in a commit message. After the build, Apple takes a few minutes to process it before it shows up in TestFlight.
 
 ### 5. Add the widgets
 Long-press your Home Screen, tap **Edit**, then **Add Widget**, and search for **Pinlog**. For the Lock Screen, long-press it, tap **Customize**, then **Lock Screen**, and tap the widget row.
